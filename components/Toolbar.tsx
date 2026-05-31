@@ -75,8 +75,7 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
           // 间距
           'margin', 'marginTop', 'marginBottom', 'marginLeft', 'marginRight',
           'padding', 'paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight',
-          // 布局
-          'display', 'position', 'width', 'maxWidth',
+          // 布局（注意：不导出 display/position/width/maxWidth，微信公众号不支持且会导致格式错乱）
           // 列表
           'listStyle', 'listStyleType', 'listStylePosition'
         ];
@@ -234,6 +233,26 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
         element.style.fontWeight = '700';
         element.style.lineHeight = '1.5';
         element.style.margin = '1.4em 0 0.9em';
+        if (themeStyle === 'simple') {
+          element.style.borderBottom = `2px solid ${headingColor}`;
+          element.style.paddingBottom = '0.5rem';
+        }
+        if (themeStyle === 'focus') {
+          element.style.borderLeft = `4px solid ${headingColor}`;
+          element.style.paddingLeft = '1rem';
+          element.style.borderBottom = `1px solid ${headingColor}`;
+          element.style.paddingBottom = '0.5rem';
+        }
+        if (themeStyle === 'refined') {
+          element.style.borderBottom = `3px solid ${headingColor}`;
+          element.style.paddingBottom = '0.75rem';
+        }
+        if (themeStyle === 'striking') {
+          element.style.borderTop = `4px solid ${headingColor}`;
+          element.style.paddingTop = '1rem';
+          element.style.borderLeft = `4px solid ${headingColor}`;
+          element.style.paddingLeft = '1rem';
+        }
       });
 
       tempContainer.querySelectorAll('h2').forEach((el) => {
@@ -241,6 +260,23 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
         element.style.fontWeight = '700';
         element.style.lineHeight = '1.5';
         element.style.margin = '1.2em 0 0.8em';
+        if (themeStyle === 'simple') {
+          element.style.borderBottom = `1px solid ${headingColor}`;
+          element.style.paddingBottom = '0.5rem';
+        }
+        if (themeStyle === 'focus') {
+          element.style.borderLeft = `3px solid ${headingColor}`;
+          element.style.paddingLeft = '0.75rem';
+        }
+        if (themeStyle === 'refined') {
+          element.style.borderLeft = `4px solid ${headingColor}`;
+          element.style.paddingLeft = '1rem';
+          element.style.borderRadius = '0';
+        }
+        if (themeStyle === 'striking') {
+          element.style.borderLeft = `4px solid ${headingColor}`;
+          element.style.paddingLeft = '1rem';
+        }
       });
 
       tempContainer.querySelectorAll('h3').forEach((el) => {
@@ -248,6 +284,24 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
         element.style.fontWeight = '700';
         element.style.lineHeight = '1.5';
         element.style.margin = '1.1em 0 0.7em';
+        if (themeStyle === 'focus') {
+          element.style.borderLeft = `2px solid ${headingColor}`;
+          element.style.paddingLeft = '0.5rem';
+        }
+        if (themeStyle === 'refined') {
+          const marker = document.createElement('span');
+          marker.textContent = '●';
+          marker.style.color = headingColor;
+          marker.style.display = 'inline-block';
+          marker.style.marginRight = '0.45rem';
+          marker.style.fontSize = '0.75em';
+          marker.style.verticalAlign = 'middle';
+          element.prepend(marker);
+        }
+        if (themeStyle === 'striking') {
+          element.style.borderLeft = `3px solid ${headingColor}`;
+          element.style.paddingLeft = '0.75rem';
+        }
       });
 
       tempContainer.querySelectorAll('strong, b').forEach((el) => {
@@ -260,18 +314,127 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
         const element = el as HTMLElement;
         element.style.lineHeight = '1.9';
         element.style.margin = '0 0 1em';
+        element.style.whiteSpace = 'normal';
+      });
+
+      tempContainer.querySelectorAll('li').forEach((el) => {
+        const element = el as HTMLElement;
+        element.style.whiteSpace = 'normal';
+      });
+
+      // 表格样式（微信公众号需要显式内联样式才能正确渲染表格）
+      tempContainer.querySelectorAll('table').forEach((el) => {
+        const element = el as HTMLElement;
+        element.style.borderCollapse = 'collapse';
+        element.style.width = '100%';
+        element.style.margin = '1em 0';
+        element.style.fontSize = '14px';
+        element.style.tableLayout = 'auto';
+        element.setAttribute('cellpadding', '0');
+        element.setAttribute('cellspacing', '0');
+      });
+
+      tempContainer.querySelectorAll('thead').forEach((el) => {
+        (el as HTMLElement).style.backgroundColor = headingColor;
+      });
+
+      tempContainer.querySelectorAll('th').forEach((el) => {
+        const element = el as HTMLElement;
+        element.style.color = '#ffffff';
+        element.style.fontWeight = '600';
+        element.style.textAlign = 'left';
+        element.style.padding = '8px 12px';
+        element.style.border = `1px solid ${headingColor}`;
+        element.style.backgroundColor = headingColor;
+        // 表头内的加粗文字也应为白色
+        element.querySelectorAll('strong, b').forEach((inner) => {
+          (inner as HTMLElement).style.color = '#ffffff';
+        });
+      });
+
+      tempContainer.querySelectorAll('td').forEach((el) => {
+        const element = el as HTMLElement;
+        element.style.padding = '8px 12px';
+        element.style.border = '1px solid #e5e7eb';
+        element.style.verticalAlign = 'top';
+        element.style.wordBreak = 'break-word';
+      });
+
+      // 偶数行背景色交替
+      tempContainer.querySelectorAll('tbody tr').forEach((el, index) => {
+        if (index % 2 === 1) {
+          (el as HTMLElement).style.backgroundColor = '#f9fafb';
+        }
+      });
+
+      const walker = document.createTreeWalker(tempContainer, NodeFilter.SHOW_TEXT);
+      const textNodes: Text[] = [];
+      let currentNode = walker.nextNode();
+      while (currentNode) {
+        textNodes.push(currentNode as Text);
+        currentNode = walker.nextNode();
+      }
+      textNodes.forEach((node) => {
+        const parentTag = node.parentElement?.tagName;
+        if (parentTag === 'PRE' || parentTag === 'CODE') {
+          return;
+        }
+        node.textContent = (node.textContent || '').replace(/[\t\r\n]+/g, ' ');
+      });
+
+      tempContainer.querySelectorAll('p, li, blockquote').forEach((el) => {
+        const inlineLabels = el.querySelectorAll('strong, b');
+        inlineLabels.forEach((label) => {
+          let nextNode = label.nextSibling;
+
+          while (nextNode instanceof HTMLBRElement) {
+            const breakNode = nextNode;
+            nextNode = breakNode.nextSibling;
+            breakNode.remove();
+          }
+
+          if (!(nextNode instanceof Text)) {
+            return;
+          }
+
+          const text = nextNode.textContent || '';
+          const match = text.match(/^\s*([：:])/);
+          if (!match) {
+            return;
+          }
+
+          label.textContent = `${label.textContent || ''}${match[1]}`;
+          nextNode.textContent = text.replace(/^\s*[：:]\s*/, '');
+
+          if (!nextNode.textContent) {
+            nextNode.remove();
+          }
+        });
       });
       
+      // 清理内联元素的多余样式，只保留微信公众号需要的属性
+      // 避免 <strong> 等内联元素因冗余样式被微信渲染为块级元素
+      tempContainer.querySelectorAll('strong, b, em, i, a').forEach((el) => {
+        const element = el as HTMLElement;
+        const color = element.style.color;
+        const fontWeight = element.style.fontWeight;
+        const fontStyle = element.style.fontStyle;
+        const textDecoration = element.style.textDecoration;
+        element.removeAttribute('style');
+        if (color) element.style.color = color;
+        if (fontWeight) element.style.fontWeight = fontWeight;
+        if (fontStyle && fontStyle !== 'normal') element.style.fontStyle = fontStyle;
+        if (textDecoration && textDecoration !== 'none') element.style.textDecoration = textDecoration;
+      });
+
+      // 确保图片仍有 display: block 居中显示
+      tempContainer.querySelectorAll('img').forEach((el) => {
+        (el as HTMLElement).style.display = 'block';
+      });
+
       htmlContent = tempContainer.innerHTML;
       
       htmlContent = htmlContent.trim();
-      
-      // 美化 HTML（可选，便于调试）
-      // 为关键元素添加换行以提高可读性
-      htmlContent = htmlContent
-        .replace(/></g, '>\n<')
-        .replace(/\n\s*\n/g, '\n')
-        .trim();
       
       // 创建适合微信公众号的 HTML（直接使用内容，不需要完整的 HTML 文档结构）
       const wechatHTML = htmlContent;

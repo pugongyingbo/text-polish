@@ -219,3 +219,41 @@ body {
 .preview-article code {
   font-family: "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
+
+/* 表格样式 */
+.preview-article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.95em;
+  display: table;
+  overflow-x: auto;
+}
+
+.preview-article thead {
+  background-color: var(--theme-color);
+}
+
+.preview-article thead th {
+  color: #ffffff;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--theme-color);
+}
+
+.preview-article thead th strong,
+.preview-article thead th b {
+  color: #ffffff;
+}
+
+.preview-article tbody td {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #e5e7eb;
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.preview-article tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
