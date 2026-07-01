@@ -248,10 +248,25 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
           element.style.paddingBottom = '0.75rem';
         }
         if (themeStyle === 'striking') {
-          element.style.borderTop = `4px solid ${headingColor}`;
-          element.style.paddingTop = '1rem';
-          element.style.borderLeft = `4px solid ${headingColor}`;
-          element.style.paddingLeft = '1rem';
+          element.style.color = 'white';
+          element.style.background = headingColor;
+          element.style.padding = '0.75rem 1.25rem';
+          element.style.borderRadius = '6px';
+          element.style.marginBottom = '1.5rem';
+        }
+        if (themeStyle === 'magazine') {
+          element.style.color = '#1a1a1a';
+          element.style.fontWeight = '900';
+          element.style.textAlign = 'center';
+          element.style.paddingTop = '0.75rem';
+          element.style.paddingBottom = '0.7rem';
+          element.style.borderBottom = `3px solid ${headingColor}`;
+        }
+        if (themeStyle === 'warm') {
+          element.style.color = headingColor;
+          element.style.fontWeight = '800';
+          element.style.textAlign = 'center';
+          element.style.paddingBottom = '1rem';
         }
       });
 
@@ -274,8 +289,31 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
           element.style.borderRadius = '0';
         }
         if (themeStyle === 'striking') {
+          element.style.color = headingColor;
           element.style.borderLeft = `4px solid ${headingColor}`;
-          element.style.paddingLeft = '1rem';
+          element.style.paddingLeft = '0.85rem';
+          element.style.paddingTop = '0.4rem';
+          element.style.paddingBottom = '0.4rem';
+          element.style.borderRadius = '0 4px 4px 0';
+          element.style.backgroundColor = '#f5f5f5';
+        }
+        if (themeStyle === 'magazine') {
+          element.style.color = '#1a1a1a';
+          element.style.fontWeight = '800';
+          element.style.borderTop = `2px solid ${headingColor}`;
+          element.style.borderBottom = '1px solid #e5e7eb';
+          element.style.padding = '0.55rem 0';
+          element.style.margin = '2.4rem 0 1rem';
+        }
+        if (themeStyle === 'warm') {
+          element.style.color = 'white';
+          element.style.background = headingColor;
+          element.style.padding = '0.45rem 1.1rem';
+          element.style.borderRadius = '20px';
+          element.style.fontSize = '1.1rem';
+          element.style.fontWeight = '700';
+          element.style.display = 'inline-block';
+          element.style.margin = '2rem 0 1rem';
         }
       });
 
@@ -299,8 +337,20 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
           element.prepend(marker);
         }
         if (themeStyle === 'striking') {
+          element.style.color = headingColor;
           element.style.borderLeft = `3px solid ${headingColor}`;
           element.style.paddingLeft = '0.75rem';
+        }
+        if (themeStyle === 'magazine') {
+          element.style.color = headingColor;
+          element.style.fontWeight = '700';
+          element.style.letterSpacing = '0.03em';
+        }
+        if (themeStyle === 'warm') {
+          element.style.color = headingColor;
+          element.style.fontWeight = '600';
+          element.style.paddingLeft = '0.6rem';
+          element.style.borderLeft = `3px solid ${headingColor}`;
         }
       });
 
@@ -521,6 +571,8 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
     { id: "focus", name: "聚焦" },
     { id: "refined", name: "精致" },
     { id: "striking", name: "醒目" },
+    { id: "magazine", name: "杂志" },
+    { id: "warm", name: "温润" },
   ];
 
   return (
@@ -561,7 +613,7 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
             </div>
             <div>
               <h3 className="text-sm font-semibold text-gray-700 mb-3">风格</h3>
-              <div className="grid grid-cols-4 gap-3">
+              <div className="grid grid-cols-3 gap-3">
                 {themeStyles.map((style) => (
                   <button
                     key={style.id}
@@ -609,6 +661,26 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
                             <div className="w-0.5 rounded" style={{ backgroundColor: themeColor }}></div>
                             <div className="h-0.5 flex-1 bg-gray-300 rounded"></div>
                           </div>
+                          <div className="h-0.5 bg-gray-300 rounded"></div>
+                        </>
+                      )}
+                      {style.id === "magazine" && (
+                        <>
+                          <div className="text-center">
+                            <div className="h-1 bg-gray-800 rounded mx-auto w-3/4 mb-1"></div>
+                            <div className="h-0.5 rounded mx-auto w-6" style={{ backgroundColor: themeColor }}></div>
+                          </div>
+                          <div className="h-0.5 bg-gray-200 rounded mt-1"></div>
+                          <div className="h-px" style={{ backgroundColor: themeColor }}></div>
+                          <div className="h-0.5 bg-gray-300 rounded"></div>
+                        </>
+                      )}
+                      {style.id === "warm" && (
+                        <>
+                          <div className="flex justify-center mb-1">
+                            <div className="px-2 py-0.5 rounded-full text-white text-xs" style={{ backgroundColor: themeColor, fontSize: '8px' }}>标题</div>
+                          </div>
+                          <div className="h-0.5 bg-gray-300 rounded"></div>
                           <div className="h-0.5 bg-gray-300 rounded"></div>
                         </>
                       )}
