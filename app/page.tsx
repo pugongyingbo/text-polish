@@ -4,6 +4,8 @@ import { useState } from "react";
 import MarkdownEditor from "@/components/MarkdownEditor";
 import Toolbar from "@/components/Toolbar";
 import Preview from "@/components/Preview";
+import ArticleMetaEditor from "@/components/ArticleMetaEditor";
+import { ArticleMeta, defaultMeta } from "@/types/article";
 
 export default function Home() {
   const [content, setContent] = useState(`# 欢迎使用 Markdown 编辑器
@@ -31,29 +33,33 @@ console.log("支持代码高亮");
 
   const [themeColor, setThemeColor] = useState("#2BAE85");
   const [themeStyle, setThemeStyle] = useState("refined");
+  const [meta, setMeta] = useState<ArticleMeta>(defaultMeta);
 
   return (
     <div className="flex flex-col h-screen bg-gray-50">
       <header className="bg-white border-b border-gray-200 px-6 py-4 shadow-sm">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold text-gray-800">公众号排版编辑器</h1>
-          <Toolbar 
-            content={content} 
+          <Toolbar
+            content={content}
             setContent={setContent}
             themeColor={themeColor}
             setThemeColor={setThemeColor}
             themeStyle={themeStyle}
             setThemeStyle={setThemeStyle}
+            meta={meta}
           />
         </div>
       </header>
-      
+
+      <ArticleMetaEditor meta={meta} setMeta={setMeta} />
+
       <div className="flex-1 flex overflow-hidden">
         <div className="w-1/2 border-r border-gray-200">
           <MarkdownEditor content={content} setContent={setContent} />
         </div>
         <div className="w-1/2">
-          <Preview content={content} themeColor={themeColor} themeStyle={themeStyle} />
+          <Preview content={content} themeColor={themeColor} themeStyle={themeStyle} meta={meta} />
         </div>
       </div>
     </div>

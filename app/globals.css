@@ -267,6 +267,288 @@ body {
   border-left: 3px solid var(--theme-color);
 }
 
+/* ===================== 编号风格 numbered ===================== */
+.preview-article[data-theme-style="numbered"] h1 {
+  color: #1a1a1a;
+  font-size: 1.85rem;
+  font-weight: 800;
+  border-bottom: 2px solid var(--theme-color);
+  padding-bottom: 0.75rem;
+}
+
+.preview-article[data-theme-style="numbered"] h2 {
+  position: relative;
+  padding-left: 3.5rem;
+  min-height: 2.2rem;
+  color: #1a1a1a;
+}
+
+.preview-article[data-theme-style="numbered"] h2::before {
+  content: attr(data-index);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-color);
+  opacity: 0.35;
+}
+
+.preview-article[data-theme-style="numbered"] h3 {
+  color: #333;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--theme-color);
+}
+
+/* ===================== 便签风格 marker ===================== */
+.preview-article[data-theme-style="marker"] h1 {
+  color: #1a1a1a;
+  font-weight: 900;
+  background: linear-gradient(180deg, transparent 60%, color-mix(in srgb, var(--theme-color) 35%, transparent) 60%);
+  display: inline;
+  padding: 0 0.25rem;
+}
+
+.preview-article[data-theme-style="marker"] h2 {
+  color: #1a1a1a;
+  font-weight: 800;
+  background: linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--theme-color) 40%, transparent) 55%);
+  display: inline-block;
+  padding: 0 0.35rem;
+}
+
+.preview-article[data-theme-style="marker"] h3 {
+  color: var(--theme-color);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--theme-color) 50%, transparent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+/* ===================== 商务风格 business ===================== */
+.preview-article[data-theme-style="business"] h1 {
+  color: #1a1a1a;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid #d1d5db;
+  padding-bottom: 0.75rem;
+}
+
+.preview-article[data-theme-style="business"] h2 {
+  color: #374151;
+  font-weight: 600;
+  font-size: 1.15rem;
+  border: 1px solid #d1d5db;
+  padding: 0.55rem 0.9rem;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.preview-article[data-theme-style="business"] h3 {
+  color: var(--theme-color);
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ===================== 国风风格 chinese ===================== */
+.preview-article[data-theme-style="chinese"] h1 {
+  color: #1a1a1a;
+  font-size: 1.9rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 1rem 0;
+  border-top: 1px solid #d1d5db;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.preview-article[data-theme-style="chinese"] h2 {
+  color: #1a1a1a;
+  font-weight: 700;
+  padding-left: 1rem;
+  border-left: 2px solid var(--theme-color);
+  position: relative;
+}
+
+.preview-article[data-theme-style="chinese"] h2::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--theme-color);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px var(--theme-color);
+}
+
+.preview-article[data-theme-style="chinese"] h3 {
+  color: var(--theme-color);
+  font-weight: 600;
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.preview-article[data-theme-style="chinese"] h3::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 0.55em;
+  color: var(--theme-color);
+  opacity: 0.8;
+}
+
+/* ===================== 杂志/国风首字下沉 ===================== */
+.preview-article[data-theme-style="magazine"] > p:first-of-type::first-letter,
+.preview-article[data-theme-style="chinese"] > p:first-of-type::first-letter {
+  font-size: 3em;
+  float: left;
+  line-height: 1;
+  margin-right: 0.15em;
+  margin-top: 0.05em;
+  font-weight: 800;
+  color: var(--theme-color);
+}
+
+/* ===================== 列表图标 ===================== */
+.preview-article ul[data-list-icon] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.preview-article ul[data-list-icon] li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.preview-article ul[data-list-icon] li::before {
+  content: attr(data-icon);
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  color: var(--theme-color);
+  font-weight: 700;
+}
+
+/* ===================== 特殊块基础样式 ===================== */
+.preview-article .article-highlight,
+.preview-article .article-tip,
+.preview-article .article-data,
+.preview-article .article-divider {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.preview-article .article-highlight p,
+.preview-article .article-tip p,
+.preview-article .article-data p {
+  margin: 0;
+}
+
+.preview-article .article-highlight strong,
+.preview-article .article-tip strong,
+.preview-article .article-data strong {
+  color: var(--theme-color);
+}
+
+/* ===================== 头图区 ===================== */
+.preview-article .article-header img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.preview-article .article-header h1 {
+  margin-top: 0;
+}
+
+.preview-article .article-header > div:last-child {
+  margin-top: 0.75rem;
+}
+
+.preview-article .article-header span {
+  display: inline-block;
+}
+
+.preview-article .article-header span + span::before {
+  content: "·";
+  margin: 0 0.4rem;
+  color: #ccc;
+}
+
+/* ===================== 国风引用块 ===================== */
+.preview-article[data-theme-style="chinese"] blockquote {
+  border-left: none;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  background: transparent;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  font-style: normal;
+  color: #555;
+}
+
+.preview-article[data-theme-style="chinese"] blockquote::before,
+.preview-article[data-theme-style="chinese"] blockquote::after {
+  color: var(--theme-color);
+  opacity: 0.4;
+  font-size: 1.2em;
+}
+
+.preview-article[data-theme-style="chinese"] blockquote::before {
+  content: "「 ";
+}
+
+.preview-article[data-theme-style="chinese"] blockquote::after {
+  content: " 」";
+}
+
+/* ===================== 商务风格引用块 ===================== */
+.preview-article[data-theme-style="business"] blockquote {
+  border-left: 1px solid var(--theme-color);
+  background: transparent;
+  border-radius: 0;
+  font-style: normal;
+  color: #4b5563;
+}
+
+/* ===================== 便签风格引用块 ===================== */
+.preview-article[data-theme-style="marker"] blockquote {
+  border-left: 4px solid var(--theme-color);
+  background: color-mix(in srgb, var(--theme-color) 8%, #ffffff);
+  border-radius: 0 12px 12px 0;
+  transform: rotate(-0.5deg);
+}
+
+/* ===================== 编号风格引用块 ===================== */
+.preview-article[data-theme-style="numbered"] blockquote {
+  border-left: 3px solid var(--theme-color);
+  background: #f9fafb;
+  border-radius: 0 6px 6px 0;
+  position: relative;
+}
+
+.preview-article[data-theme-style="numbered"] blockquote::before {
+  content: "NOTE";
+  position: absolute;
+  top: -0.7rem;
+  left: 0.75rem;
+  background: var(--theme-color);
+  color: white;
+  font-size: 0.65rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
 /* ===================== 列表样式 ===================== */
 .preview-article ul {
   margin: 0.6rem 0 0.9rem 0;
