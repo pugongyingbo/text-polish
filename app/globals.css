@@ -60,8 +60,8 @@ body {
 }
 
 .preview-article p {
-  margin: 0 0 1.1em;
-  letter-spacing: 0.02em;
+  margin: 0 0 1.5em;
+  letter-spacing: 0.05em;
 }
 
 .preview-article strong,
@@ -733,7 +733,8 @@ body {
 }
 
 .preview-article p {
-  margin: 0 0 1rem;
+  margin: 0 0 1.5em;
+  letter-spacing: 0.05em;
 }
 
 .preview-article strong,

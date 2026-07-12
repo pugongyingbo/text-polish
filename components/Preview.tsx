@@ -22,12 +22,23 @@ const LIST_ICON_MAP: Record<string, string> = {
   flame: "🔥",
 };
 
-function extractListIcon(content: string): { icon: string | null; cleaned: string } {
-  const match = content.match(/<!--\s*list-icon:\s*(\w+)\s*-->/);
-  if (match && LIST_ICON_MAP[match[1]]) {
-    return { icon: LIST_ICON_MAP[match[1]], cleaned: content.replace(match[0], "").trim() };
+function nodeToText(children: React.ReactNode): string {
+  if (children == null || children === false || children === true) return "";
+  if (typeof children === "string" || typeof children === "number") return String(children);
+  if (Array.isArray(children)) return children.map(nodeToText).join("");
+  if (React.isValidElement(children)) {
+    return nodeToText((children.props as { children?: React.ReactNode }).children);
   }
-  return { icon: null, cleaned: content };
+  return "";
+}
+
+// 渲染行内 Markdown（不包 <p>），用于列表项保留加粗/链接等
+function InlineMarkdown({ text }: { text: string }) {
+  return (
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ p: ({ children }) => <>{children}</> }}>
+      {text}
+    </ReactMarkdown>
+  );
 }
 
 function countWords(text: string): number {
@@ -44,33 +55,17 @@ export default function Preview({ content, themeColor, themeStyle, meta }: Previ
   const style = { "--theme-color": themeColor } as React.CSSProperties;
 
   const { cleaned, blocks } = parseSpecialBlocks(content);
-  const { cleaned: cleanedForIcon, icon: listIcon } = extractListIcon(cleaned);
 
   const words = countWords(content);
   const readTime = estimateReadTime(words);
 
   const renderers = {
     p({ children, ...props }: React.ComponentPropsWithoutRef<"p">) {
-      const text = typeof children === "string" ? children : "";
-      if (text.startsWith("__BLOCK_") && blocks.has(text)) {
-        const block = blocks.get(text)!;
-        return <SpecialBlockRenderer block={block} themeColor={themeColor} />;
+      const text = nodeToText(children).trim();
+      if (/^@@BLOCK\d+@@$/.test(text) && blocks.has(text)) {
+        return <SpecialBlockRenderer block={blocks.get(text)!} themeColor={themeColor} />;
       }
       return <p {...props}>{children}</p>;
-    },
-    ul({ children, ...props }: React.ComponentPropsWithoutRef<"ul">) {
-      return (
-        <ul {...props} data-list-icon={listIcon || undefined}>
-          {children}
-        </ul>
-      );
-    },
-    li({ children, ...props }: React.ComponentPropsWithoutRef<"li">) {
-      return (
-        <li {...props} data-icon={listIcon || undefined}>
-          {children}
-        </li>
-      );
     },
   };
 
@@ -92,7 +87,7 @@ export default function Preview({ content, themeColor, themeStyle, meta }: Previ
           >
             <ArticleHeader meta={meta} themeColor={themeColor} />
             <ReactMarkdown remarkPlugins={[remarkGfm]} components={renderers}>
-              {cleanedForIcon}
+              {cleaned}
             </ReactMarkdown>
           </div>
         </div>
@@ -209,6 +204,19 @@ function SpecialBlockRenderer({ block, themeColor }: { block: SpecialBlock; them
           {block.content}
         </p>
       </div>
+    );
+  }
+
+  if (block.type === "list") {
+    const glyph = LIST_ICON_MAP[block.icon || "dot"] || "●";
+    return (
+      <ul className="article-icon-list" data-list-icon={block.icon || "dot"}>
+        {(block.items || []).map((item, i) => (
+          <li key={i} data-icon={glyph}>
+            <InlineMarkdown text={item} />
+          </li>
+        ))}
+      </ul>
     );
   }
 
