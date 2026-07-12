@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "公众号排版编辑器 - Markdown 编辑器",
-  description: "功能强大的 Markdown 编辑器，支持智能排版、公众号样式导出",
+  description: "功能强大的 Markdown 编辑器，支持公众号样式导出",
 };
 
 export default function RootLayout({

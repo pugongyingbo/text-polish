@@ -1,4 +1,4 @@
-export type DirectiveType = "highlight" | "tip" | "data" | "divider" | "list";
+export type DirectiveType = "highlight" | "tip" | "data" | "list";
 
 export interface SpecialBlock {
   type: DirectiveType;
@@ -33,12 +33,6 @@ export function parseSpecialBlocks(markdown: string): { cleaned: string; blocks:
     .replace(/:::[ \t]*(highlight|tip|data)[ \t]*\r?\n?([\s\S]*?):::/g, (_match, type: string, content: string) => {
       const id = makeId();
       blocks.set(id, { type: type as DirectiveType, content: content.trim() });
-      return `\n\n${id}\n\n`;
-    })
-    // ```divider``` 分隔线
-    .replace(/```\s*divider\s*```/g, () => {
-      const id = makeId();
-      blocks.set(id, { type: "divider", content: "" });
       return `\n\n${id}\n\n`;
     });
 

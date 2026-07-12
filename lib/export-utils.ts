@@ -123,46 +123,10 @@ export function applyThemeInlineStyles(container: HTMLElement, themeStyle: strin
     element.style.fontWeight = '700';
     element.style.lineHeight = '1.5';
     element.style.margin = '1.4em 0 0.9em';
-    if (themeStyle === 'simple') {
-      element.style.borderBottom = `2px solid ${headingColor}`;
-      element.style.paddingBottom = '0.5rem';
-    }
-    if (themeStyle === 'focus') {
-      element.style.borderLeft = `4px solid ${headingColor}`;
-      element.style.paddingLeft = '1rem';
-      element.style.borderBottom = `1px solid ${headingColor}`;
-      element.style.paddingBottom = '0.5rem';
-    }
     if (themeStyle === 'refined') {
       element.style.borderBottom = `3px solid ${headingColor}`;
       element.style.paddingBottom = '0.75rem';
       element.style.textAlign = 'center';
-    }
-    if (themeStyle === 'striking') {
-      element.style.color = 'white';
-      element.style.background = headingColor;
-      element.style.padding = '0.75rem 1.25rem';
-      element.style.borderRadius = '6px';
-      element.style.marginBottom = '1.5rem';
-    }
-    if (themeStyle === 'magazine') {
-      element.style.color = '#1a1a1a';
-      element.style.fontWeight = '900';
-      element.style.textAlign = 'center';
-      element.style.paddingTop = '0.75rem';
-      element.style.paddingBottom = '0.7rem';
-      element.style.borderBottom = `3px solid ${headingColor}`;
-    }
-    if (themeStyle === 'warm') {
-      element.style.color = headingColor;
-      element.style.fontWeight = '800';
-      element.style.textAlign = 'center';
-      element.style.paddingBottom = '1rem';
-    }
-    if (themeStyle === 'numbered') {
-      element.style.color = '#1a1a1a';
-      element.style.borderBottom = `2px solid ${headingColor}`;
-      element.style.paddingBottom = '0.65rem';
     }
     if (themeStyle === 'marker') {
       element.style.color = '#1a1a1a';
@@ -170,19 +134,18 @@ export function applyThemeInlineStyles(container: HTMLElement, themeStyle: strin
       element.style.background = `linear-gradient(180deg, transparent 60%, ${hexToRgba(headingColor, 0.35)} 60%)`;
       element.style.padding = '0 0.25rem';
     }
-    if (themeStyle === 'business') {
-      element.style.color = '#1a1a1a';
-      element.style.fontSize = '1.6rem';
-      element.style.letterSpacing = '0.02em';
-      element.style.borderBottom = '1px solid #d1d5db';
-      element.style.paddingBottom = '0.75rem';
-    }
-    if (themeStyle === 'chinese') {
-      element.style.color = '#1a1a1a';
+    if (themeStyle === 'qoder') {
+      element.style.color = '#22863A';
+      element.style.backgroundColor = '#D1F7D6';
+      element.style.display = 'table';
+      element.style.marginLeft = 'auto';
+      element.style.marginRight = 'auto';
+      element.style.marginTop = '2.6rem';
+      element.style.marginBottom = '2rem';
+      element.style.padding = '0.2em 0.7em';
+      element.style.borderRadius = '4px';
       element.style.textAlign = 'center';
-      element.style.padding = '1rem 0';
-      element.style.borderTop = '1px solid #d1d5db';
-      element.style.borderBottom = '1px solid #d1d5db';
+      element.style.fontWeight = '800';
     }
   });
 
@@ -191,62 +154,10 @@ export function applyThemeInlineStyles(container: HTMLElement, themeStyle: strin
     element.style.fontWeight = '700';
     element.style.lineHeight = '1.5';
     element.style.margin = '1.2em 0 0.8em';
-    if (themeStyle === 'simple') {
-      element.style.borderBottom = `1px solid ${headingColor}`;
-      element.style.paddingBottom = '0.5rem';
-    }
-    if (themeStyle === 'focus') {
-      element.style.borderLeft = `3px solid ${headingColor}`;
-      element.style.paddingLeft = '0.75rem';
-    }
     if (themeStyle === 'refined') {
       element.style.borderLeft = `4px solid ${headingColor}`;
       element.style.paddingLeft = '1rem';
       element.style.borderRadius = '0';
-    }
-    if (themeStyle === 'striking') {
-      element.style.color = headingColor;
-      element.style.borderLeft = `4px solid ${headingColor}`;
-      element.style.paddingLeft = '0.85rem';
-      element.style.paddingTop = '0.4rem';
-      element.style.paddingBottom = '0.4rem';
-      element.style.borderRadius = '0 4px 4px 0';
-      element.style.backgroundColor = '#f5f5f5';
-    }
-    if (themeStyle === 'magazine') {
-      element.style.color = '#1a1a1a';
-      element.style.fontWeight = '800';
-      element.style.borderTop = `2px solid ${headingColor}`;
-      element.style.borderBottom = '1px solid #e5e7eb';
-      element.style.padding = '0.55rem 0';
-      element.style.margin = '2.4rem 0 1rem';
-    }
-    if (themeStyle === 'warm') {
-      element.style.color = 'white';
-      element.style.background = headingColor;
-      element.style.padding = '0.45rem 1.1rem';
-      element.style.borderRadius = '20px';
-      element.style.fontSize = '1.1rem';
-      element.style.display = 'inline-block';
-      element.style.margin = '2rem 0 1rem';
-    }
-    if (themeStyle === 'numbered') {
-      element.style.color = '#1a1a1a';
-      element.style.position = 'relative';
-      element.style.paddingLeft = '3rem';
-      element.style.minHeight = '2.2rem';
-      const num = String(index + 1).padStart(2, '0');
-      const numSpan = document.createElement('span');
-      numSpan.textContent = num;
-      numSpan.style.position = 'absolute';
-      numSpan.style.left = '0';
-      numSpan.style.top = '0';
-      numSpan.style.fontSize = '2rem';
-      numSpan.style.fontWeight = '900';
-      numSpan.style.lineHeight = '1';
-      numSpan.style.color = headingColor;
-      numSpan.style.opacity = '0.35';
-      element.prepend(numSpan);
     }
     if (themeStyle === 'marker') {
       element.style.color = '#1a1a1a';
@@ -254,31 +165,18 @@ export function applyThemeInlineStyles(container: HTMLElement, themeStyle: strin
       element.style.background = `linear-gradient(180deg, transparent 55%, ${hexToRgba(headingColor, 0.4)} 55%)`;
       element.style.padding = '0 0.35rem';
     }
-    if (themeStyle === 'business') {
-      element.style.color = '#374151';
-      element.style.fontSize = '1.15rem';
-      element.style.border = '1px solid #d1d5db';
-      element.style.padding = '0.55rem 0.9rem';
+    if (themeStyle === 'qoder') {
+      element.style.color = '#22863A';
+      element.style.backgroundColor = '#D1F7D6';
+      element.style.display = 'table';
+      element.style.marginLeft = 'auto';
+      element.style.marginRight = 'auto';
+      element.style.marginTop = '2.8rem';
+      element.style.marginBottom = '1.8rem';
+      element.style.padding = '0.2em 0.7em';
       element.style.borderRadius = '4px';
-      element.style.display = 'inline-block';
-    }
-    if (themeStyle === 'chinese') {
-      element.style.color = '#1a1a1a';
-      element.style.paddingLeft = '1rem';
-      element.style.borderLeft = `2px solid ${headingColor}`;
-      element.style.position = 'relative';
-      const dot = document.createElement('span');
-      dot.style.position = 'absolute';
-      dot.style.left = '-6px';
-      dot.style.top = '50%';
-      dot.style.transform = 'translateY(-50%)';
-      dot.style.width = '10px';
-      dot.style.height = '10px';
-      dot.style.borderRadius = '50%';
-      dot.style.background = headingColor;
-      dot.style.border = '2px solid #fff';
-      dot.style.boxShadow = `0 0 0 1px ${headingColor}`;
-      element.prepend(dot);
+      element.style.textAlign = 'center';
+      element.style.fontWeight = '800';
     }
   });
 
@@ -287,10 +185,6 @@ export function applyThemeInlineStyles(container: HTMLElement, themeStyle: strin
     element.style.fontWeight = '700';
     element.style.lineHeight = '1.5';
     element.style.margin = '1.1em 0 0.7em';
-    if (themeStyle === 'focus') {
-      element.style.borderLeft = `2px solid ${headingColor}`;
-      element.style.paddingLeft = '0.5rem';
-    }
     if (themeStyle === 'refined') {
       const marker = document.createElement('span');
       marker.textContent = '●';
@@ -301,25 +195,6 @@ export function applyThemeInlineStyles(container: HTMLElement, themeStyle: strin
       marker.style.verticalAlign = 'middle';
       element.prepend(marker);
     }
-    if (themeStyle === 'striking') {
-      element.style.color = headingColor;
-      element.style.borderLeft = `3px solid ${headingColor}`;
-      element.style.paddingLeft = '0.75rem';
-    }
-    if (themeStyle === 'magazine') {
-      element.style.color = headingColor;
-      element.style.letterSpacing = '0.03em';
-    }
-    if (themeStyle === 'warm') {
-      element.style.color = headingColor;
-      element.style.paddingLeft = '0.6rem';
-      element.style.borderLeft = `3px solid ${headingColor}`;
-    }
-    if (themeStyle === 'numbered') {
-      element.style.color = '#333';
-      element.style.paddingLeft = '0.75rem';
-      element.style.borderLeft = `2px solid ${headingColor}`;
-    }
     if (themeStyle === 'marker') {
       element.style.color = headingColor;
       element.style.textDecoration = 'underline';
@@ -327,32 +202,26 @@ export function applyThemeInlineStyles(container: HTMLElement, themeStyle: strin
       element.style.textDecorationThickness = '3px';
       element.style.textUnderlineOffset = '4px';
     }
-    if (themeStyle === 'business') {
-      element.style.color = headingColor;
-      element.style.fontSize = '1rem';
-      element.style.textTransform = 'uppercase';
-      element.style.letterSpacing = '0.05em';
-    }
-    if (themeStyle === 'chinese') {
-      element.style.color = headingColor;
-      element.style.position = 'relative';
-      element.style.paddingLeft = '1.1rem';
-      const diamond = document.createElement('span');
-      diamond.textContent = '◆';
-      diamond.style.position = 'absolute';
-      diamond.style.left = '0';
-      diamond.style.top = '0';
-      diamond.style.fontSize = '0.55em';
-      diamond.style.color = headingColor;
-      diamond.style.opacity = '0.8';
-      element.prepend(diamond);
+    if (themeStyle === 'qoder') {
+      element.style.color = '#22863A';
+      element.style.backgroundColor = '#D1F7D6';
+      element.style.display = 'table';
+      element.style.marginLeft = 'auto';
+      element.style.marginRight = 'auto';
+      element.style.marginTop = '2.6rem';
+      element.style.marginBottom = '1.6rem';
+      element.style.padding = '0.2em 0.7em';
+      element.style.borderRadius = '4px';
+      element.style.textAlign = 'center';
+      element.style.fontWeight = '800';
+      element.style.fontSize = '1.25rem';
     }
   });
 
   container.querySelectorAll('strong, b').forEach((el) => {
     const element = el as HTMLElement;
     element.style.fontWeight = '700';
-    element.style.color = headingColor;
+    element.style.color = themeStyle === 'qoder' ? '#1a1a1a' : headingColor;
   });
 
   container.querySelectorAll('p').forEach((el) => {
@@ -456,28 +325,6 @@ export function applySpecialBlockInlineStyles(container: HTMLElement, themeColor
       (p as HTMLElement).style.color = themeColor;
       (p as HTMLElement).style.margin = '0 0 0.25rem';
       (p as HTMLElement).style.lineHeight = '1.2';
-    });
-  });
-
-  container.querySelectorAll('.article-divider').forEach((el) => {
-    const element = el as HTMLElement;
-    element.style.display = 'flex';
-    element.style.alignItems = 'center';
-    element.style.justifyContent = 'center';
-    element.style.margin = '2rem 0';
-    Array.from(element.children).forEach((child) => {
-      const c = child as HTMLElement;
-      if (c.tagName === 'SPAN') {
-        if (c.textContent?.trim() === '✦') {
-          c.style.color = themeColor;
-          c.style.fontSize = '1.1rem';
-          c.style.margin = '0 0.75rem';
-        } else {
-          c.style.flex = '1';
-          c.style.height = '1px';
-          c.style.backgroundColor = '#e5e7eb';
-        }
-      }
     });
   });
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Highlighter, Lightbulb, BarChart3, Minus, ListChecks, Star, Flame, ArrowRight, Circle, Heart } from "lucide-react";
+import { Highlighter, Lightbulb, BarChart3, ListChecks, Star, Flame, ArrowRight, Circle, Heart } from "lucide-react";
 
 interface MarkdownEditorProps {
   content: string;
@@ -11,7 +11,6 @@ const INSERT_BUTTONS = [
   { label: "金句", icon: Highlighter, template: "\n:::highlight\n在这里写一句打动读者的金句\n:::\n" },
   { label: "提示", icon: Lightbulb, template: "\n:::tip\n这是一个补充提示或建议\n:::\n" },
   { label: "数据", icon: BarChart3, template: "\n:::data\n80%\n:::\n" },
-  { label: "分隔", icon: Minus, template: "\n```divider\n```\n" },
 ];
 
 const LIST_ICONS = [

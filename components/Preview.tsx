@@ -165,21 +165,10 @@ function ArticleHeader({ meta, themeColor }: { meta: ArticleMeta; themeColor: st
 }
 
 function SpecialBlockRenderer({ block, themeColor }: { block: SpecialBlock; themeColor: string }) {
-  if (block.type === "divider") {
-    return (
-      <div className="article-divider" style={{ display: "flex", alignItems: "center", justifyContent: "center", margin: "2rem 0", gap: "0.75rem" }}>
-        <span style={{ flex: 1, height: "1px", backgroundColor: "#e5e7eb" }} />
-        <span style={{ color: themeColor, fontSize: "1.1rem" }}>✦</span>
-        <span style={{ flex: 1, height: "1px", backgroundColor: "#e5e7eb" }} />
-      </div>
-    );
-  }
-
   if (block.type === "highlight") {
     return (
-      <div className="article-highlight" style={{ margin: "1.75rem 0", padding: "1.5rem 1.75rem", backgroundColor: "#f8f9fb", borderRadius: "8px", textAlign: "center" }}>
-        <div style={{ width: "40px", height: "3px", backgroundColor: themeColor, margin: "0 auto 0.75rem", borderRadius: "9999px" }} />
-        <p style={{ fontSize: "1.15rem", fontWeight: 700, color: "#1a1a1a", lineHeight: 1.7, margin: 0 }}>
+      <div className="article-highlight" style={{ margin: "1.75rem 0", padding: "1.4rem 1.5rem", backgroundColor: "#f5f7fa", borderTop: `3px solid ${themeColor}`, borderRadius: "8px", textAlign: "center" }}>
+        <p style={{ fontSize: "1.15rem", fontWeight: 700, color: "#1a1a1a", lineHeight: 1.8, margin: 0 }}>
           {block.content}
         </p>
       </div>

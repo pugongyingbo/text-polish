@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AlignLeft, Download, Palette } from "lucide-react";
+import { Download, Palette } from "lucide-react";
 import { ArticleMeta } from "@/types/article";
 import {
   convertStylesToInline,
@@ -26,21 +26,7 @@ interface ToolbarProps {
 }
 
 export default function Toolbar({ content, setContent, themeColor, setThemeColor, themeStyle, setThemeStyle, meta }: ToolbarProps) {
-  const [isFormatting, setIsFormatting] = useState(false);
   const [showThemeMenu, setShowThemeMenu] = useState(false);
-
-  const formatText = () => {
-    setIsFormatting(true);
-    setTimeout(() => {
-      let formatted = content;
-      formatted = formatted.replace(/\n{3,}/g, "\n\n");
-      formatted = formatted.replace(/([a-zA-Z0-9])([\u4e00-\u9fa5])/g, "$1 $2");
-      formatted = formatted.replace(/([\u4e00-\u9fa5])([a-zA-Z0-9])/g, "$1 $2");
-      formatted = formatted.replace(/ +$/gm, "");
-      setContent(formatted);
-      setIsFormatting(false);
-    }, 800);
-  };
 
   const exportToWechat = () => {
     const previewContent = document.getElementById("preview-content");
@@ -108,16 +94,9 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
   ];
 
   const themeStyles = [
-    { id: "simple", name: "简约" },
-    { id: "focus", name: "聚焦" },
     { id: "refined", name: "精致" },
-    { id: "striking", name: "醒目" },
-    { id: "magazine", name: "杂志" },
-    { id: "warm", name: "温润" },
-    { id: "numbered", name: "编号" },
     { id: "marker", name: "便签" },
-    { id: "business", name: "商务" },
-    { id: "chinese", name: "国风" },
+    { id: "qoder", name: "简报" },
   ];
 
   return (
@@ -128,7 +107,7 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
           <span>主题</span>
         </button>
         {showThemeMenu && (
-          <div className="absolute right-0 mt-2 w-[420px] bg-white rounded-lg shadow-xl border border-gray-200 p-4 z-20">
+          <div className="absolute right-0 mt-2 w-[280px] bg-white rounded-lg shadow-xl border border-gray-200 p-4 z-20">
             <div className="mb-4">
               <h3 className="text-sm font-semibold text-gray-700 mb-3">主题色</h3>
               <div className="grid grid-cols-4 gap-3 mb-4">
@@ -158,7 +137,7 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
             </div>
             <div>
               <h3 className="text-sm font-semibold text-gray-700 mb-3">风格</h3>
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 {themeStyles.map((style) => (
                   <button
                     key={style.id}
@@ -171,19 +150,6 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
                     title={style.name}
                   >
                     <div className="flex flex-col gap-1">
-                      {style.id === "simple" && (
-                        <>
-                          <div className="h-1 rounded" style={{ backgroundColor: themeColor }}></div>
-                          <div className="h-0.5 bg-gray-300 rounded"></div>
-                          <div className="h-0.5 bg-gray-300 rounded"></div>
-                        </>
-                      )}
-                      {style.id === "focus" && (
-                        <>
-                          <div className="h-1 rounded" style={{ backgroundColor: themeColor }}></div>
-                          <div className="h-0.5 bg-gray-300 rounded"></div>
-                        </>
-                      )}
                       {style.id === "refined" && (
                         <>
                           <div className="flex items-center gap-1">
@@ -193,56 +159,18 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
                           <div className="h-0.5 bg-gray-300 rounded ml-2"></div>
                         </>
                       )}
-                      {style.id === "striking" && (
-                        <>
-                          <div className="h-1.5 rounded" style={{ backgroundColor: themeColor }}></div>
-                          <div className="flex gap-1">
-                            <div className="w-0.5 rounded" style={{ backgroundColor: themeColor }}></div>
-                            <div className="h-0.5 flex-1 bg-gray-300 rounded"></div>
-                          </div>
-                        </>
-                      )}
-                      {style.id === "magazine" && (
-                        <>
-                          <div className="text-center">
-                            <div className="h-0.5 bg-gray-800 rounded mx-auto w-3/4 mb-0.5"></div>
-                            <div className="h-0.5 rounded mx-auto w-4" style={{ backgroundColor: themeColor }}></div>
-                          </div>
-                          <div className="h-px" style={{ backgroundColor: themeColor }}></div>
-                        </>
-                      )}
-                      {style.id === "warm" && (
-                        <>
-                          <div className="flex justify-center">
-                            <div className="px-1.5 py-0.5 rounded-full text-white text-[8px]" style={{ backgroundColor: themeColor }}>标题</div>
-                          </div>
-                          <div className="h-0.5 bg-gray-300 rounded"></div>
-                        </>
-                      )}
-                      {style.id === "numbered" && (
-                        <>
-                          <div className="text-[9px] font-black text-center" style={{ color: themeColor, opacity: 0.4 }}>01</div>
-                          <div className="h-0.5 bg-gray-300 rounded"></div>
-                        </>
-                      )}
                       {style.id === "marker" && (
                         <>
                           <div className="h-1 rounded" style={{ background: `linear-gradient(180deg, transparent 40%, ${themeColor} 40%)`, opacity: 0.5 }}></div>
                           <div className="h-0.5 bg-gray-300 rounded"></div>
                         </>
                       )}
-                      {style.id === "business" && (
+                      {style.id === "qoder" && (
                         <>
-                          <div className="h-0.5 bg-gray-400 rounded"></div>
-                          <div className="h-3 border border-gray-300 rounded"></div>
-                        </>
-                      )}
-                      {style.id === "chinese" && (
-                        <>
-                          <div className="h-0.5 bg-gray-300 rounded"></div>
                           <div className="flex justify-center">
-                            <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: themeColor }}></div>
+                            <div className="px-1.5 py-0.5 rounded text-[8px]" style={{ backgroundColor: "#D1F7D6", color: "#22863A" }}>标题</div>
                           </div>
+                          <div className="h-0.5 bg-gray-300 rounded"></div>
                         </>
                       )}
                     </div>
@@ -254,10 +182,6 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
           </div>
         )}
       </div>
-      <button onClick={formatText} disabled={isFormatting} className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed">
-        <AlignLeft size={18} />
-        <span>{isFormatting ? "排版中..." : "智能排版"}</span>
-      </button>
       <button onClick={exportToWechat} className="flex items-center gap-2 px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors">
         <Download size={18} />
         <span>导出公众号</span>
