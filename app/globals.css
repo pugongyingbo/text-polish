@@ -145,21 +145,13 @@ body {
   padding: 0 0.25rem;
 }
 
-.preview-article[data-theme-style="marker"] h2 {
+.preview-article[data-theme-style="marker"] h2,
+.preview-article[data-theme-style="marker"] h3 {
   color: #1a1a1a;
   font-weight: 800;
   background: linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--theme-color) 40%, transparent) 55%);
   display: inline-block;
   padding: 0 0.35rem;
-}
-
-.preview-article[data-theme-style="marker"] h3 {
-  color: var(--theme-color);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--theme-color) 50%, transparent);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 4px;
 }
 
 /* ===================== Qoder 简报风格 qoder ===================== */

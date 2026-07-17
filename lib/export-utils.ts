@@ -196,11 +196,10 @@ export function applyThemeInlineStyles(container: HTMLElement, themeStyle: strin
       element.prepend(marker);
     }
     if (themeStyle === 'marker') {
-      element.style.color = headingColor;
-      element.style.textDecoration = 'underline';
-      element.style.textDecorationColor = hexToRgba(headingColor, 0.5);
-      element.style.textDecorationThickness = '3px';
-      element.style.textUnderlineOffset = '4px';
+      element.style.color = '#1a1a1a';
+      element.style.display = 'inline-block';
+      element.style.background = `linear-gradient(180deg, transparent 55%, ${hexToRgba(headingColor, 0.4)} 55%)`;
+      element.style.padding = '0 0.35rem';
     }
     if (themeStyle === 'qoder') {
       element.style.color = '#22863A';
