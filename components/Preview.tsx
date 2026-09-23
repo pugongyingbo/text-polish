@@ -10,7 +10,10 @@ interface PreviewProps {
   content: string;
   themeColor: string;
   themeStyle: string;
+  markerStyle: string;
   meta: ArticleMeta;
+  device: "desktop" | "mobile";
+  fontScale: number;
 }
 
 const LIST_ICON_MAP: Record<string, string> = {
@@ -51,7 +54,7 @@ function estimateReadTime(words: number): number {
   return Math.max(1, Math.round(words / 300));
 }
 
-export default function Preview({ content, themeColor, themeStyle, meta }: PreviewProps) {
+export default function Preview({ content, themeColor, themeStyle, markerStyle, meta, device, fontScale }: PreviewProps) {
   const style = { "--theme-color": themeColor } as React.CSSProperties;
 
   const { cleaned, blocks } = parseSpecialBlocks(content);
@@ -69,27 +72,54 @@ export default function Preview({ content, themeColor, themeStyle, meta }: Previ
     },
   };
 
+  const isMobile = device === "mobile";
+
+  const articleBody = (
+    <div
+      id="preview-content"
+      className="preview-article"
+      data-theme-style={themeStyle}
+      data-marker-style={markerStyle}
+      data-device={device}
+      style={{
+        ...style,
+        fontSize: `${fontScale}px`,
+        padding: isMobile ? "1.25rem" : "2.5rem 3rem",
+      }}
+    >
+      <ArticleHeader meta={meta} themeColor={themeColor} />
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={renderers}>
+        {cleaned}
+      </ReactMarkdown>
+    </div>
+  );
+
   return (
     <div className="h-full flex flex-col">
       <div className="px-4 py-3 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-gray-700">预览</h2>
+        <h2 className="text-sm font-semibold text-gray-700">
+          预览 <span className="text-xs text-gray-400 ml-1">({isMobile ? "375px 手机" : "960px 桌面"})</span>
+        </h2>
         <div className="text-xs text-gray-500">
           {words} 字 · 约 {readTime} 分钟
         </div>
       </div>
-      <div className="flex-1 overflow-auto bg-white">
-        <div className="p-6">
-          <div
-            id="preview-content"
-            className="preview-article"
-            data-theme-style={themeStyle}
-            style={style}
-          >
-            <ArticleHeader meta={meta} themeColor={themeColor} />
-            <ReactMarkdown remarkPlugins={[remarkGfm]} components={renderers}>
-              {cleaned}
-            </ReactMarkdown>
-          </div>
+      <div className="flex-1 overflow-auto bg-gray-100">
+        <div className="p-6 flex justify-center">
+          {isMobile ? (
+            <div className="w-[393px] bg-black rounded-[36px] p-2 shadow-xl">
+              <div className="bg-white rounded-[28px] overflow-hidden">
+                <div className="h-7 bg-black flex items-center justify-center">
+                  <div className="w-20 h-5 bg-black rounded-b-2xl" />
+                </div>
+                {articleBody}
+              </div>
+            </div>
+          ) : (
+            <div className="w-full max-w-[960px] bg-white shadow-sm rounded-lg">
+              {articleBody}
+            </div>
+          )}
         </div>
       </div>
     </div>

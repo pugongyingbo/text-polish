@@ -115,8 +115,8 @@ export function convertStylesToInline(element: Element) {
   });
 }
 
-export function applyThemeInlineStyles(container: HTMLElement, themeStyle: string, headingColor: string) {
-  container.querySelectorAll('h1, h2, h3').forEach(el => {
+export function applyThemeInlineStyles(container: HTMLElement, themeStyle: string, headingColor: string, markerStyle: string = "underline") {
+  container.querySelectorAll('h1, h2, h3, h4').forEach(el => {
     const element = el as HTMLElement;
     const existingStyle = element.getAttribute('style') || '';
     const cleanedStyle = existingStyle.replace(/color:\s*[^;]+;?/gi, '').trim();
@@ -136,22 +136,30 @@ export function applyThemeInlineStyles(container: HTMLElement, themeStyle: strin
     }
     if (themeStyle === 'marker') {
       element.style.color = '#1a1a1a';
-      element.style.display = 'inline';
-      element.style.background = `linear-gradient(180deg, transparent 60%, ${hexToRgba(headingColor, 0.35)} 60%)`;
-      element.style.padding = '0 0.25rem';
-    }
-    if (themeStyle === 'qoder') {
-      element.style.color = '#22863A';
-      element.style.backgroundColor = '#D1F7D6';
-      element.style.display = 'table';
-      element.style.marginLeft = 'auto';
-      element.style.marginRight = 'auto';
-      element.style.marginTop = '2.6rem';
-      element.style.marginBottom = '2rem';
-      element.style.padding = '0.2em 0.7em';
-      element.style.borderRadius = '4px';
-      element.style.textAlign = 'center';
-      element.style.fontWeight = '800';
+      if (markerStyle === 'underline') {
+        element.style.display = 'inline';
+        element.style.background = `linear-gradient(180deg, transparent 60%, ${hexToRgba(headingColor, 0.35)} 60%)`;
+        element.style.padding = '0 0.25rem';
+      } else if (markerStyle === 'slab') {
+        element.style.display = 'inline-block';
+        element.style.background = `linear-gradient(180deg, transparent 45%, ${hexToRgba(headingColor, 0.7)} 45%)`;
+        element.style.padding = '0.15rem 0.6rem';
+        element.style.backgroundRepeat = 'no-repeat';
+        element.style.backgroundSize = '105% 100%';
+        element.style.backgroundPosition = '-1% 0';
+      } else if (markerStyle === 'box') {
+        element.style.display = 'inline-block';
+        element.style.border = `2px solid ${headingColor}`;
+        element.style.borderRadius = '6px';
+        element.style.padding = '0.15rem 0.7rem';
+        element.style.background = 'transparent';
+      } else if (markerStyle === 'fill') {
+        element.style.display = 'inline-block';
+        element.style.backgroundColor = headingColor;
+        element.style.color = '#ffffff';
+        element.style.padding = '0.2rem 0.7rem';
+        element.style.borderRadius = '3px';
+      }
     }
   });
 
@@ -167,22 +175,30 @@ export function applyThemeInlineStyles(container: HTMLElement, themeStyle: strin
     }
     if (themeStyle === 'marker') {
       element.style.color = '#1a1a1a';
-      element.style.display = 'inline-block';
-      element.style.background = `linear-gradient(180deg, transparent 55%, ${hexToRgba(headingColor, 0.4)} 55%)`;
-      element.style.padding = '0 0.35rem';
-    }
-    if (themeStyle === 'qoder') {
-      element.style.color = '#22863A';
-      element.style.backgroundColor = '#D1F7D6';
-      element.style.display = 'table';
-      element.style.marginLeft = 'auto';
-      element.style.marginRight = 'auto';
-      element.style.marginTop = '2.8rem';
-      element.style.marginBottom = '1.8rem';
-      element.style.padding = '0.2em 0.7em';
-      element.style.borderRadius = '4px';
-      element.style.textAlign = 'center';
-      element.style.fontWeight = '800';
+      if (markerStyle === 'underline') {
+        element.style.display = 'inline-block';
+        element.style.background = `linear-gradient(180deg, transparent 55%, ${hexToRgba(headingColor, 0.4)} 55%)`;
+        element.style.padding = '0 0.35rem';
+      } else if (markerStyle === 'slab') {
+        element.style.display = 'inline-block';
+        element.style.background = `linear-gradient(180deg, transparent 45%, ${hexToRgba(headingColor, 0.7)} 45%)`;
+        element.style.padding = '0 0.5rem 0.05rem';
+        element.style.backgroundRepeat = 'no-repeat';
+        element.style.backgroundSize = '110% 100%';
+        element.style.backgroundPosition = '-2% 0';
+      } else if (markerStyle === 'box') {
+        element.style.display = 'inline-block';
+        element.style.border = `2px solid ${headingColor}`;
+        element.style.borderRadius = '6px';
+        element.style.padding = '0.15rem 0.7rem';
+        element.style.background = 'transparent';
+      } else if (markerStyle === 'fill') {
+        element.style.display = 'inline-block';
+        element.style.backgroundColor = headingColor;
+        element.style.color = '#ffffff';
+        element.style.padding = '0.2rem 0.7rem';
+        element.style.borderRadius = '3px';
+      }
     }
   });
 
@@ -203,30 +219,81 @@ export function applyThemeInlineStyles(container: HTMLElement, themeStyle: strin
     }
     if (themeStyle === 'marker') {
       element.style.color = '#1a1a1a';
-      element.style.display = 'inline-block';
-      element.style.background = `linear-gradient(180deg, transparent 55%, ${hexToRgba(headingColor, 0.4)} 55%)`;
-      element.style.padding = '0 0.35rem';
+      if (markerStyle === 'underline') {
+        element.style.display = 'inline-block';
+        element.style.background = `linear-gradient(180deg, transparent 55%, ${hexToRgba(headingColor, 0.4)} 55%)`;
+        element.style.padding = '0 0.35rem';
+      } else if (markerStyle === 'slab') {
+        element.style.display = 'inline-block';
+        element.style.background = `linear-gradient(180deg, transparent 45%, ${hexToRgba(headingColor, 0.7)} 45%)`;
+        element.style.padding = '0 0.5rem 0.05rem';
+        element.style.backgroundRepeat = 'no-repeat';
+        element.style.backgroundSize = '110% 100%';
+        element.style.backgroundPosition = '-2% 0';
+      } else if (markerStyle === 'box') {
+        element.style.display = 'inline-block';
+        element.style.border = `2px solid ${headingColor}`;
+        element.style.borderRadius = '6px';
+        element.style.padding = '0.15rem 0.7rem';
+        element.style.background = 'transparent';
+      } else if (markerStyle === 'fill') {
+        element.style.display = 'inline-block';
+        element.style.backgroundColor = headingColor;
+        element.style.color = '#ffffff';
+        element.style.padding = '0.2rem 0.7rem';
+        element.style.borderRadius = '3px';
+      }
     }
-    if (themeStyle === 'qoder') {
-      element.style.color = '#22863A';
-      element.style.backgroundColor = '#D1F7D6';
-      element.style.display = 'table';
-      element.style.marginLeft = 'auto';
-      element.style.marginRight = 'auto';
-      element.style.marginTop = '2.6rem';
-      element.style.marginBottom = '1.6rem';
-      element.style.padding = '0.2em 0.7em';
-      element.style.borderRadius = '4px';
-      element.style.textAlign = 'center';
-      element.style.fontWeight = '800';
-      element.style.fontSize = '1.25rem';
+  });
+
+  container.querySelectorAll('h4').forEach((el) => {
+    const element = el as HTMLElement;
+    element.style.fontWeight = '700';
+    element.style.lineHeight = '1.6';
+    element.style.margin = '1.1em 0 0.6em';
+    if (themeStyle === 'refined') {
+      const marker = document.createElement('span');
+      marker.textContent = '●';
+      marker.style.color = headingColor;
+      marker.style.display = 'inline-block';
+      marker.style.marginRight = '0.4rem';
+      marker.style.fontSize = '0.55em';
+      marker.style.verticalAlign = 'middle';
+      element.prepend(marker);
+    }
+    if (themeStyle === 'marker') {
+      element.style.color = '#1a1a1a';
+      if (markerStyle === 'underline') {
+        element.style.display = 'inline-block';
+        element.style.background = `linear-gradient(180deg, transparent 62%, ${hexToRgba(headingColor, 0.3)} 62%)`;
+        element.style.padding = '0 0.25rem';
+      } else if (markerStyle === 'slab') {
+        element.style.display = 'inline-block';
+        element.style.background = `linear-gradient(180deg, transparent 50%, ${hexToRgba(headingColor, 0.55)} 50%)`;
+        element.style.padding = '0 0.4rem 0.05rem';
+        element.style.backgroundRepeat = 'no-repeat';
+        element.style.backgroundSize = '108% 100%';
+        element.style.backgroundPosition = '-2% 0';
+      } else if (markerStyle === 'box') {
+        element.style.display = 'inline-block';
+        element.style.border = `2px solid ${headingColor}`;
+        element.style.borderRadius = '6px';
+        element.style.padding = '0.15rem 0.7rem';
+        element.style.background = 'transparent';
+      } else if (markerStyle === 'fill') {
+        element.style.display = 'inline-block';
+        element.style.backgroundColor = headingColor;
+        element.style.color = '#ffffff';
+        element.style.padding = '0.2rem 0.7rem';
+        element.style.borderRadius = '3px';
+      }
     }
   });
 
   container.querySelectorAll('strong, b').forEach((el) => {
     const element = el as HTMLElement;
     element.style.fontWeight = '700';
-    element.style.color = themeStyle === 'qoder' ? '#1a1a1a' : headingColor;
+    element.style.color = headingColor;
   });
 
   container.querySelectorAll('p').forEach((el) => {
@@ -527,6 +594,67 @@ function hexToRgba(hex: string, alpha: number): string {
   const g = (bigint >> 8) & 255;
   const b = bigint & 255;
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function resolveColorMix(value: string): string {
+  // color-mix(in srgb, #2BAE85 35%, transparent) -> rgba(43, 174, 133, 0.35)
+  return value.replace(
+    /color-mix\(in\s+srgb\s*,\s*(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\))\s+([\d.]+)%\s*,\s*(?:transparent|[^)]*)\)/gi,
+    (_match, color: string, pct: string) => {
+      const c = color.trim();
+      if (c.startsWith('#')) return hexToRgba(c, Number(pct) / 100);
+      const nums = c.match(/[\d.]+/g);
+      if (!nums) return 'transparent';
+      const [r, g, b] = nums;
+      return `rgba(${r}, ${g}, ${b}, ${Number(pct) / 100})`;
+    }
+  );
+}
+
+/**
+ * 公众号粘贴区（微信编辑器 / 部分旧版内置浏览器）对现代 CSS 支持有限，
+ * 这里把 transform / flex / absolute / color-mix 等降级为等价的保守写法，
+ * 尽量让"预览所见" == "粘贴所得"。
+ */
+export function stripWechatIncompatible(container: HTMLElement) {
+  container.querySelectorAll<HTMLElement>('*').forEach((el) => {
+    // 1. 旋转/位移在粘贴区会被丢掉，元素会歪着留白或错位 —— 直接剥离
+    ['transform', 'transform-origin', 'rotate', 'scale', 'translate',
+     'transition', 'animation', 'filter', 'backdrop-filter', 'will-change',
+     'box-shadow', 'text-shadow'].forEach((prop) => el.style.removeProperty(prop));
+
+    // 2. color-mix 在旧内核不解析，降级成等价 rgba
+    ['background', 'backgroundImage', 'backgroundColor', 'color'].forEach((prop) => {
+      const value = el.style.getPropertyValue(prop);
+      if (value && value.includes('color-mix')) {
+        el.style.setProperty(prop, resolveColorMix(value));
+      }
+    });
+
+    // 3. flex 在公众号后台常被降级成 block，gap 会失效 —— 转成 block + 纵向间距
+    const display = el.style.display;
+    if (display === 'flex' || display === 'inline-flex') {
+      const gap = parseFloat(el.style.rowGap || el.style.gap || '0') || 0;
+      el.style.display = 'block';
+      ['gap', 'row-gap', 'column-gap', 'align-items', 'justify-content',
+       'flex-direction', 'flex-wrap', 'flex'].forEach((p) => el.style.removeProperty(p));
+      if (gap > 0) {
+        Array.from(el.children).forEach((child, i) => {
+          if (i < el.children.length - 1) {
+            (child as HTMLElement).style.marginBottom = `${gap}px`;
+          }
+        });
+      }
+    }
+
+    // 4. 绝对定位的装饰件（marker-box 的便签角）在粘贴区会飘位 —— 退回静态
+    const position = el.style.position;
+    if (position === 'absolute' || position === 'fixed') {
+      ['position', 'top', 'left', 'right', 'bottom', 'z-index'].forEach((p) =>
+        el.style.removeProperty(p)
+      );
+    }
+  });
 }
 
 const UNITLESS_NUMBER = /^\d*\.?\d+$/;

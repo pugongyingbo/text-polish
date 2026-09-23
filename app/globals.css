@@ -93,6 +93,13 @@ body {
   line-height: 1.5;
 }
 
+.preview-article h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.3rem 0 0.5rem;
+  line-height: 1.6;
+}
+
 /* ===================== 精致风格 refined ===================== */
 .preview-article[data-theme-style="refined"] h1 {
   color: #1a1a1a;
@@ -136,7 +143,27 @@ body {
   background-color: var(--theme-color);
 }
 
+/* 四级标题：沿用圆点语言，缩小到 4px 与 h3 拉开层级 */
+.preview-article[data-theme-style="refined"] h4 {
+  position: relative;
+  padding-left: 1.1rem;
+  color: #555;
+}
+
+.preview-article[data-theme-style="refined"] h4::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--theme-color);
+}
+
 /* ===================== 便签风格 marker ===================== */
+/* 默认（marker-underline）荧光扫笔，保持向后兼容 */
 .preview-article[data-theme-style="marker"] h1 {
   color: #1a1a1a;
   font-weight: 900;
@@ -154,42 +181,251 @@ body {
   padding: 0 0.35rem;
 }
 
-/* ===================== Qoder 简报风格 qoder ===================== */
-.preview-article[data-theme-style="qoder"] h1,
-.preview-article[data-theme-style="qoder"] h2,
-.preview-article[data-theme-style="qoder"] h3 {
-  color: #22863A;
-  background-color: #D1F7D6;
-  display: table;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0.2em 0.7em;
-  border-radius: 4px;
-  text-align: center;
-  font-weight: 800;
-}
-
-.preview-article[data-theme-style="qoder"] h1 {
-  font-size: 1.7rem;
-  margin-top: 2.6rem;
-  margin-bottom: 2rem;
-}
-
-.preview-article[data-theme-style="qoder"] h2 {
-  font-size: 1.3rem;
-  margin-top: 2.8rem;
-  margin-bottom: 1.8rem;
-}
-
-.preview-article[data-theme-style="qoder"] h3 {
-  font-size: 1.25rem;
-  margin-top: 2.6rem;
-  margin-bottom: 1.6rem;
-}
-
-.preview-article[data-theme-style="qoder"] strong,
-.preview-article[data-theme-style="qoder"] b {
+/* 四级标题：扫笔色带压得更低更淡，避免抢 h3 的视觉权重 */
+.preview-article[data-theme-style="marker"] h4 {
   color: #1a1a1a;
+  font-weight: 700;
+  background: linear-gradient(180deg, transparent 62%, color-mix(in srgb, var(--theme-color) 30%, transparent) 62%);
+  display: inline-block;
+  padding: 0 0.25rem;
+}
+
+/* 便签风格 · 马克笔斜贴 marker-slab —— 大块色压在文字下方并轻微旋转 */
+.preview-article[data-theme-style="marker"][data-marker-style="slab"] h2,
+.preview-article[data-theme-style="marker"][data-marker-style="slab"] h3 {
+  background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--theme-color) 70%, transparent) 45%);
+  background-repeat: no-repeat;
+  background-size: 110% 100%;
+  background-position: -2% 0;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+  padding: 0 0.5rem 0.05rem;
+}
+
+.preview-article[data-theme-style="marker"][data-marker-style="slab"] h1 {
+  background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--theme-color) 65%, transparent) 40%);
+  background-repeat: no-repeat;
+  background-size: 105% 100%;
+  background-position: -1% 0;
+  transform: rotate(-1deg);
+  padding: 0.15rem 0.6rem;
+}
+
+/* 四级标题：保留斜贴色块，但不跟着旋转，小字号倾斜会显脏 */
+.preview-article[data-theme-style="marker"][data-marker-style="slab"] h4 {
+  background: linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--theme-color) 55%, transparent) 50%);
+  background-repeat: no-repeat;
+  background-size: 108% 100%;
+  background-position: -2% 0;
+  padding: 0 0.4rem 0.05rem;
+}
+
+/* 便签风格 · 便签边框 marker-box —— 文字外圈一圈便签边 */
+.preview-article[data-theme-style="marker"][data-marker-style="box"] h1,
+.preview-article[data-theme-style="marker"][data-marker-style="box"] h2,
+.preview-article[data-theme-style="marker"][data-marker-style="box"] h3,
+.preview-article[data-theme-style="marker"][data-marker-style="box"] h4 {
+  background: transparent;
+  border: 2px solid var(--theme-color);
+  border-radius: 6px;
+  padding: 0.15rem 0.7rem;
+  display: inline-block;
+  position: relative;
+}
+
+.preview-article[data-theme-style="marker"][data-marker-style="box"] h2::after,
+.preview-article[data-theme-style="marker"][data-marker-style="box"] h3::after {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: 18px;
+  height: 18px;
+  background: var(--theme-color);
+  border-radius: 2px;
+  transform: rotate(-8deg);
+  z-index: -1;
+  opacity: 0.85;
+}
+
+/* 便签风格 · 纯色块 marker-fill —— 文字反白压在满色块上 */
+.preview-article[data-theme-style="marker"][data-marker-style="fill"] h1,
+.preview-article[data-theme-style="marker"][data-marker-style="fill"] h2,
+.preview-article[data-theme-style="marker"][data-marker-style="fill"] h3,
+.preview-article[data-theme-style="marker"][data-marker-style="fill"] h4 {
+  background: var(--theme-color);
+  color: #ffffff;
+  padding: 0.2rem 0.7rem;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+/* ===================== 杂志小报风格 newspaper ===================== */
+.preview-article[data-theme-style="newspaper"] {
+  font-family: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "SimSun", "Times New Roman", serif;
+  color: #1f1f1f;
+  line-height: 1.9;
+}
+
+.preview-article[data-theme-style="newspaper"] p {
+  color: #2a2a2a;
+  text-indent: 2em;
+}
+
+.preview-article[data-theme-style="newspaper"] p:first-of-type::first-letter,
+.preview-article[data-theme-style="newspaper"] .article-summary::first-letter {
+  font-size: 3.2em;
+  float: left;
+  line-height: 1;
+  font-weight: 700;
+  margin: 0.05em 0.12em 0 0;
+  color: var(--theme-color);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+}
+
+.preview-article[data-theme-style="newspaper"] h1 {
+  text-align: center;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 800;
+  font-size: 1.9rem;
+  margin: 0.4rem 0 1.4rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--theme-color);
+  border-bottom: 3px double var(--theme-color);
+  letter-spacing: 0.04em;
+}
+
+.preview-article[data-theme-style="newspaper"] h1::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  background: var(--theme-color);
+  margin: 0 auto 0.8rem;
+}
+
+.preview-article[data-theme-style="newspaper"] h2 {
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  margin: 2.4rem 0 1rem;
+  padding-left: 0;
+  position: relative;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px dashed var(--theme-color);
+}
+
+.preview-article[data-theme-style="newspaper"] h2::before {
+  content: counter(newspaper-h2, decimal-leading-zero);
+  counter-increment: newspaper-h2;
+  color: var(--theme-color);
+  font-family: "Georgia", "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.1em;
+  margin-right: 0.5rem;
+  letter-spacing: 0.04em;
+}
+
+.preview-article[data-theme-style="newspaper"] {
+  counter-reset: newspaper-h2;
+}
+
+.preview-article[data-theme-style="newspaper"] h3 {
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.12rem;
+  color: #1a1a1a;
+  margin: 1.6rem 0 0.6rem;
+}
+
+/* 四级标题：h3 已占用斜体，这里走正体小一号，靠字形而非装饰分层 */
+.preview-article[data-theme-style="newspaper"] h4 {
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #333;
+  margin: 1.3rem 0 0.5rem;
+}
+
+.preview-article[data-theme-style="newspaper"] blockquote {
+  border: none;
+  border-top: 1px solid #1a1a1a;
+  border-bottom: 1px solid #1a1a1a;
+  background: transparent;
+  border-radius: 0;
+  padding: 1.2rem 1.5rem;
+  margin: 1.6rem 0;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-style: italic;
+  font-size: 1.05em;
+  color: #2a2a2a;
+  text-indent: 0;
+  position: relative;
+}
+
+.preview-article[data-theme-style="newspaper"] blockquote::before {
+  content: "“";
+  position: absolute;
+  left: 8px;
+  top: -4px;
+  font-size: 2.6em;
+  color: var(--theme-color);
+  font-family: "Georgia", serif;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.preview-article[data-theme-style="newspaper"] blockquote p {
+  text-indent: 0;
+  padding-left: 1.6rem;
+}
+
+.preview-article[data-theme-style="newspaper"] strong,
+.preview-article[data-theme-style="newspaper"] b {
+  color: var(--theme-color);
+  font-weight: 700;
+  background: linear-gradient(180deg, transparent 65%, color-mix(in srgb, var(--theme-color) 25%, transparent) 65%);
+  padding: 0 0.15rem;
+}
+
+.preview-article[data-theme-style="newspaper"] ul li::marker {
+  color: var(--theme-color);
+  font-family: "Georgia", serif;
+  font-weight: 700;
+}
+
+.preview-article[data-theme-style="newspaper"] a {
+  color: var(--theme-color);
+  border-bottom: 1px solid var(--theme-color);
+}
+
+.preview-article[data-theme-style="newspaper"] .article-highlight {
+  background: transparent;
+  border-top: 2px solid var(--theme-color);
+  border-bottom: 2px solid var(--theme-color);
+  padding: 1.4rem 1rem;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-style: italic;
+  text-align: center;
+}
+
+.preview-article[data-theme-style="newspaper"] .article-tip {
+  background: #faf8f3;
+  border-left: 3px solid var(--theme-color);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+}
+
+.preview-article[data-theme-style="newspaper"] .article-data {
+  border-top: 1px solid var(--theme-color);
+  border-bottom: 1px solid var(--theme-color);
+  background: transparent;
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+.preview-article[data-theme-style="newspaper"] thead th {
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 700;
 }
 
 /* ===================== 列表图标 ===================== */
@@ -255,6 +491,114 @@ body {
   content: "·";
   margin: 0 0.4rem;
   color: #ccc;
+}
+
+/* ===================== 移动端阅读优化 ===================== */
+/* 公众号内容的最终载体就是手机，这里针对窄屏做"能读进去"的调校：
+   控制破版、拉开呼吸感、补齐触屏下失效的 hover 反馈。 */
+.preview-article[data-device="mobile"] {
+  overflow-wrap: break-word;
+  line-height: 1.8;
+}
+
+/* 兜底：任何子元素都不许撑破手机宽度 */
+.preview-article[data-device="mobile"] * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* 段落在窄屏上要够透气，否则一整屏文字糊成一块 */
+.preview-article[data-device="mobile"] p {
+  margin: 0 0 1.45em;
+  letter-spacing: 0.03em;
+}
+
+/* 标题上留白加大：手机上"换气"比桌面更重要 */
+.preview-article[data-device="mobile"] h1 {
+  font-size: 1.5rem;
+  margin: 0.3rem 0 1.4rem;
+  line-height: 1.35;
+}
+
+.preview-article[data-device="mobile"] h2 {
+  font-size: 1.2rem;
+  margin: 2.2rem 0 0.9rem;
+  line-height: 1.45;
+}
+
+.preview-article[data-device="mobile"] h3 {
+  font-size: 1.05rem;
+  margin: 1.7rem 0 0.7rem;
+  line-height: 1.5;
+}
+
+.preview-article[data-device="mobile"] h4 {
+  font-size: 0.98rem;
+  margin: 1.35rem 0 0.55rem;
+  line-height: 1.55;
+}
+
+/* 引用块在窄屏上收窄内边距，避免正文被挤成一条 */
+.preview-article[data-device="mobile"] blockquote {
+  padding: 0.85rem 1rem;
+  margin: 1.3rem 0;
+  font-size: 0.95em;
+}
+
+/* 代码块：手机上最容易破版，字号压小 + 允许横向滑动 */
+.preview-article[data-device="mobile"] pre {
+  font-size: 0.8rem;
+  padding: 0.9rem 1rem;
+  margin: 1.2rem 0;
+  border-radius: 6px;
+  -webkit-overflow-scrolling: touch;
+  white-space: pre;
+}
+
+.preview-article[data-device="mobile"] :not(pre) > code {
+  font-size: 0.85em;
+  padding: 0.12em 0.4em;
+}
+
+/* 表格在窄屏下改为可横向滑动，不再撑破版面 */
+.preview-article[data-device="mobile"] table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: 0.9em;
+}
+
+.preview-article[data-device="mobile"] thead,
+.preview-article[data-device="mobile"] tbody {
+  display: table;
+  width: 100%;
+}
+
+/* 图片满宽居中，别留奇怪的侧边空白 */
+.preview-article[data-device="mobile"] img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.2rem auto;
+  border-radius: 6px;
+}
+
+/* 触屏没有 hover，链接下划线必须常显 */
+.preview-article[data-device="mobile"] a {
+  border-bottom: 1px solid var(--theme-color);
+}
+
+/* 列表在窄屏上缩进收一点，把宽度还给文字 */
+.preview-article[data-device="mobile"] ul,
+.preview-article[data-device="mobile"] ol {
+  padding-left: 1.25rem;
+  margin: 0.7rem 0 1rem;
+}
+
+.preview-article[data-device="mobile"] li {
+  margin-bottom: 0.5rem;
+  line-height: 1.75;
 }
 
 /* ===================== 便签风格引用块 ===================== */

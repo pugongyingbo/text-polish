@@ -32,7 +32,10 @@ console.log("支持代码高亮");
 
   const [themeColor, setThemeColor] = useState("#2BAE85");
   const [themeStyle, setThemeStyle] = useState("refined");
+  const [markerStyle, setMarkerStyle] = useState("underline");
   const [meta, setMeta] = useState<ArticleMeta>(defaultMeta);
+  const [device, setDevice] = useState<"desktop" | "mobile">("mobile");
+  const [fontScale, setFontScale] = useState(16);
 
   return (
     <div className="flex flex-col h-screen bg-gray-50">
@@ -46,7 +49,13 @@ console.log("支持代码高亮");
             setThemeColor={setThemeColor}
             themeStyle={themeStyle}
             setThemeStyle={setThemeStyle}
+            markerStyle={markerStyle}
+            setMarkerStyle={setMarkerStyle}
             meta={meta}
+            device={device}
+            setDevice={setDevice}
+            fontScale={fontScale}
+            setFontScale={setFontScale}
           />
         </div>
       </header>
@@ -58,7 +67,15 @@ console.log("支持代码高亮");
           <MarkdownEditor content={content} setContent={setContent} />
         </div>
         <div className="w-1/2">
-          <Preview content={content} themeColor={themeColor} themeStyle={themeStyle} meta={meta} />
+          <Preview
+            content={content}
+            themeColor={themeColor}
+            themeStyle={themeStyle}
+            markerStyle={markerStyle}
+            meta={meta}
+            device={device}
+            fontScale={fontScale}
+          />
         </div>
       </div>
     </div>
