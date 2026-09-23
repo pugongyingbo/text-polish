@@ -13,6 +13,7 @@ import {
   fixInlineLabelColons,
   cleanInlineElementStyles,
   copyToClipboard,
+  normalizeWechatStyleValues,
 } from "@/lib/export-utils";
 
 interface ToolbarProps {
@@ -74,6 +75,9 @@ export default function Toolbar({ content, setContent, themeColor, setThemeColor
       applyListIconInlineStyles(tempContainer, themeColor);
       applyArticleHeaderInlineStyles(tempContainer, meta, themeColor);
       cleanInlineElementStyles(tempContainer);
+      // 必须在所有 apply* 之后：apply* 写入的是无单位 line-height，
+      // 这里把它和 text-align 一起归一化成平台认可的确定值
+      normalizeWechatStyleValues(tempContainer);
       normalizeTextWhitespace(tempContainer);
       fixInlineLabelColons(tempContainer);
 

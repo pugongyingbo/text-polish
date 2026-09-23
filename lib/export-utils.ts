@@ -21,7 +21,13 @@ export function convertStylesToInline(element: Element) {
 
   styleProps.forEach(prop => {
     const cssProp = prop.replace(/([A-Z])/g, '-$1').toLowerCase();
-    const value = computedStyle.getPropertyValue(cssProp);
+    let value = computedStyle.getPropertyValue(cssProp);
+    // 公众号只认 left / center / right。Chrome 对没有显式声明 text-align 的元素
+    // 返回的是规范初始值 start（书写方向相关），原样内联会被平台判为"非标准值"。
+    if (cssProp === 'text-align') {
+      if (value === 'start') value = 'left';
+      else if (value === 'end') value = 'right';
+    }
     if (value &&
         value !== 'normal' &&
         value !== 'none' &&
@@ -521,4 +527,52 @@ function hexToRgba(hex: string, alpha: number): string {
   const g = (bigint >> 8) & 255;
   const b = bigint & 255;
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+const UNITLESS_NUMBER = /^\d*\.?\d+$/;
+const VALID_TEXT_ALIGN = ['left', 'center', 'right'];
+
+/** 把 font-size 声明换算成 px，rem 以 rootFontPx（浏览器默认 16px）为基准。 */
+function resolveFontSizePx(raw: string, inheritedPx: number, rootFontPx: number): number {
+  const value = raw.trim().toLowerCase();
+  if (!value) return inheritedPx;
+  const num = parseFloat(value);
+  if (Number.isNaN(num)) return inheritedPx;
+  if (value.endsWith('rem')) return num * rootFontPx;
+  if (value.endsWith('em')) return num * inheritedPx;
+  if (value.endsWith('%')) return (num / 100) * inheritedPx;
+  return num; // px / pt / 其他绝对单位取数值
+}
+
+/**
+ * 导出前的最后一道归一化，必须放在所有 apply* 之后。
+ *
+ * 平台校验对两类写法零容忍：
+ *   1. text-align 出现 start / end —— 只认 left / center / right，报"非标准值"；
+ *   2. line-height 无单位 —— 部分内核把裸数字当成 px，于是"行高小于字号"，
+ *      多行文本会重叠，且各端渲染不一致。
+ * 这里把两者都落成确定值：行高按当前字号换算成 px，字号未知时用 1.2 倍兜底。
+ */
+export function normalizeWechatStyleValues(container: HTMLElement, rootFontPx = 16) {
+  const walk = (el: HTMLElement, inheritedFontPx: number) => {
+    const fontSizePx = el.style.fontSize
+      ? resolveFontSizePx(el.style.fontSize, inheritedFontPx, rootFontPx)
+      : inheritedFontPx;
+
+    const align = (el.style.textAlign || '').trim();
+    if (align === 'start') el.style.textAlign = 'left';
+    else if (align === 'end') el.style.textAlign = 'right';
+    else if (align && !VALID_TEXT_ALIGN.includes(align)) el.style.removeProperty('text-align');
+
+    const lineHeight = (el.style.lineHeight || '').trim();
+    if (lineHeight && UNITLESS_NUMBER.test(lineHeight)) {
+      let px = parseFloat(lineHeight) * fontSizePx;
+      if (!(px > fontSizePx)) px = fontSizePx * 1.2;
+      el.style.lineHeight = `${Math.round(px * 100) / 100}px`;
+    }
+
+    Array.from(el.children).forEach(child => walk(child as HTMLElement, fontSizePx));
+  };
+
+  Array.from(container.children).forEach(child => walk(child as HTMLElement, rootFontPx));
 }
